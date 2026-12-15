@@ -1,0 +1,79 @@
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:#0b111b; color:#eef4ff; font:14px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif }
+button, input, select, textarea { font:inherit; color:inherit }
+button { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:0; cursor:pointer; background:none; padding:0; white-space:nowrap; user-select:none; transition:background .15s,color .15s,border-color .15s }
+button:disabled { cursor:default; opacity:.4 }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid #69bcff; outline-offset:1px }
+svg { flex:none; vertical-align:middle; pointer-events:none }
+img { user-select:none }
+.stage { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; isolation:isolate; container-type:size; background:linear-gradient(150deg,#305379,#1c304e 55%,#111a33); color:#fff; user-select:none }
+.scene-bg,.actor,.atmosphere { position:absolute; pointer-events:none }
+.scene-bg { inset:0; width:100%; height:100%; object-fit:cover }
+.cg .scene-bg { object-fit:contain; background:#0b1120 }
+.actor { left:50%; top:3%; transform:translateX(-50%); width:auto; object-fit:contain; max-width:none; object-position:top }
+.actor[data-slot=left] { left:24% }
+.actor[data-slot=right] { left:76% }
+.atmosphere { inset:0; overflow:hidden }
+.atmosphere i { position:absolute; top:-6%; width:1.1cqw; height:1.6cqw; border-radius:70% 0 70% 0; background:#ffd7ded9; animation:gal-drift 5s linear infinite }
+.atmosphere[data-effect=snow] i { width:.64cqw; height:.64cqw; border-radius:50%; background:#f3f6f7da }
+.atmosphere[data-effect=rain] i { width:1px; height:5cqh; border-radius:0; background:#deedf99f; animation-name:gal-rain }
+.atmosphere[data-effect=soft-glow] { background:radial-gradient(ellipse at 75% 8%,#fff0bf80,transparent 65%) }
+@keyframes gal-drift { to { transform:translate(5cqw,110cqh) rotate(190deg) } }
+@keyframes gal-rain { to { transform:translate(-8cqw,110cqh) } }
+.speech { position:absolute; inset:auto 4% 4.5%; min-height:24%; max-height:64%; display:flex; flex-direction:column; padding:2.2cqw 4cqw 2cqw; border-radius:1.5cqw; background:linear-gradient(105deg,#081931eb,#0b2341d9 70%,#122948c9); border:1px solid #c9e7ff63; box-shadow:0 5px 24px #10172c38; backdrop-filter:blur(12px) }
+.who { display:flex; align-items:center; gap:1.3cqw; color:#93e6ff; font-size:2.4cqw; font-weight:650; letter-spacing:.09em; line-height:1.3; margin-bottom:.75cqw; max-width:75%; overflow:hidden; white-space:nowrap }
+.who:empty { display:none }
+.who:after { content:''; width:7cqw; height:1px; background:linear-gradient(90deg,#87dfffab,transparent) }
+.words { font-size:2.27cqw; line-height:1.8; letter-spacing:.045em; white-space:pre-wrap; overflow:auto; overflow-wrap:anywhere; text-shadow:0 1px 3px #0005; scrollbar-width:thin; scrollbar-color:#addfff66 transparent }
+.words strong { color:#ffe5a0 }
+.continue { position:absolute; bottom:1.1cqw; right:1.6cqw; color:#a8e7ff; animation:bob 2s ease-in-out infinite }
+.continue svg { width:2.6cqw; height:2.6cqw }
+@keyframes bob { 50% { transform:translateY(.35cqw) } }
+.game { position:fixed; inset:0; z-index:999; background:#070c16; display:grid; place-items:center; font-size:clamp(13px,1.2vw,20px); user-select:none; outline:none; color:white; color-scheme:dark }
+.play-area { position:relative; width:min(100vw,177.77778vh); aspect-ratio:16/9; container-type:size }
+.game .stage { cursor:pointer }
+.game .speech { bottom:9%; min-height:22% }
+.game .words { font-size:clamp(13px,1.86cqw,40px) }
+.game .who { font-size:clamp(15px,2cqw,42px) }
+.game-bar,.game-actions { display:flex; gap:.55em; align-items:center; position:absolute; top:3%; left:3%; right:3%; pointer-events:none }
+.game-spacer { flex:1 }
+.game button { background:#081d36ba; border:1px solid #d2eeff57; padding:.46em .87em; border-radius:.55em; backdrop-filter:blur(12px); color:white; pointer-events:auto }
+.game button.highlight,.game button:not(:disabled):hover { background:#e1f5ff; border-color:#fff; color:#0b3251; box-shadow:0 3px 20px #9ae5ff33 }
+.game .scene-chip { padding:.45em .9em; background:#081a32b8; border-radius:6px; backdrop-filter:blur(10px); max-width:40%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.scene-chip.vars { color:#a9e6ff }
+.game-actions { top:auto; bottom:1.6%; justify-content:flex-end; font-size:clamp(11px,1.18cqw,22px); gap:.45em }
+.game-actions button { padding:.3em .8em }
+.game-actions svg,.game-bar svg { width:1.12em; height:1.12em }
+.game-choices { position:absolute; inset:14% 0 33%; display:flex; flex-direction:column; align-items:center; gap:1.4cqh; overflow:auto; padding:.6em; background:linear-gradient(transparent,#07163333,transparent) }
+.game-choices button { flex:none; margin:0; font-size:1.12em; width:min(72%,560px); padding:.75em; white-space:pre-wrap; overflow-wrap:anywhere; background:#0b2441de; border-color:#bfe1ffab }
+.game-choices button:first-child { margin-top:auto }
+.game-choices button:last-child { margin-bottom:auto }
+.game-overlay { position:absolute; inset:0; display:grid; place-items:center; background:#061325a6; backdrop-filter:blur(8px); overflow:auto; padding:3vmin }
+.game-overlay[data-view=title] { background:linear-gradient(95deg,#061a34d4,transparent 85%); backdrop-filter:none; justify-items:start; padding-left:10vw }
+.game:has([data-view=title]:not([hidden])) .speech,.game:has([data-view=title]:not([hidden])) .actor,.game.clean :is(.speech,.game-bar,.game-actions,.game-choices) { visibility:hidden }
+.game-title h1,.game-end h2 { font-family:"STKaiti","KaiTi","Songti SC","SimSun",serif; letter-spacing:.1em; font-size:clamp(32px,5.6vw,106px); margin:.25em 0 .65em; text-shadow:0 4px 24px #18375e55; overflow-wrap:anywhere }
+.title-mark { color:#a7e6ff }
+.game-title { max-width:88vw }
+.menu-actions { display:flex; gap:.7em; justify-content:center; flex-wrap:wrap }
+.game-title .menu-actions { flex-direction:column; align-items:start }
+.game-title button { width:13em; padding:.8em }
+.game-end { text-align:center }
+.game-end small { letter-spacing:.35em; color:#a5eafa }
+.game-panel { background:#101e34f5; width:min(500px,92vw); border:1px solid #c9e9ff52; border-radius:14px; padding:1.3em; box-shadow:0 15px 65px #020a2378 }
+.game-panel header,.game-panel label { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:1.2em }
+.game-panel p { font-size:.9em; color:#afc6e7 }
+.game-panel select { padding:.35em; border-radius:.35em; background:#1b3353 }
+.game-panel label>* { width:65%; accent-color:#8eeaff }
+.save-slots { display:grid; gap:.6em }
+.save-slots button { gap:1em; justify-content:flex-start; text-align:left; font-size:.91em }
+.save-slots strong { overflow:hidden; text-overflow:ellipsis; font-weight:500 }
+.save-slots small { margin-left:auto }
+.game-toast { position:absolute; top:12%; background:#101c30; padding:10px 16px; border-radius:12px; pointer-events:none }
+@media(max-aspect-ratio: 1/1) {
+  .game-bar { top:auto; bottom:105% }
+  .game-actions { flex-wrap:wrap; top:105%; bottom:auto; justify-content:center }
+  .game .speech { bottom:3% }
+  .game-choices { inset:0 0 37% }
+}
+@media(prefers-reduced-motion: reduce) { .atmosphere i { display:none } .continue { animation:none } }

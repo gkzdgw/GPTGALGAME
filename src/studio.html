@@ -1,0 +1,71 @@
+<main id="studio">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <defs><linearGradient id="sail" x2="1" y2="1"><stop stop-color="#65e9ff"/><stop offset="1" stop-color="#508bff"/></linearGradient></defs>
+        <path fill="url(#sail)" d="M21 2Q24 18 17 28L2 30Z"/><path fill="#76afff" d="M24 8 37 25 21 27Q26 19 24 8Z"/>
+        <path fill="#82e9f5" d="M2 33Q11 31 21 32T39 29Q33 39 20 36T2 33"/>
+      </svg>
+      <b>晴帆</b><span>GalGame Studio</span>
+    </div>
+    <span class="rule"></span>
+    <button class="project-name" data-action="project" title="工程菜单"><span id="projectName"></span><i data-icon="ChevronDown"></i></button>
+    <div id="saveStatus" role="status"></div>
+    <div class="stretch"></div>
+    <button class="square" data-action="help" aria-label="使用帮助" title="使用帮助"><i data-icon="CircleHelp"></i></button>
+    <div class="history">
+      <button class="square" data-action="undo" aria-label="撤销" title="撤销 Ctrl+Z"><i data-icon="Undo2"></i></button>
+      <button class="square" data-action="redo" aria-label="重做" title="重做 Ctrl+Y"><i data-icon="Redo2"></i></button>
+    </div>
+    <button class="btn border" data-action="save" title="保存工程文件 Ctrl+S"><i data-icon="Save"></i>保存</button>
+    <div class="split">
+      <button class="btn" data-action="play" title="从头试玩 F5"><i data-icon="Play"></i>试玩</button>
+      <button data-action="testMenu" aria-label="选择试玩位置" title="选择试玩位置"><i data-icon="ChevronDown"></i></button>
+    </div>
+    <button class="btn primary" data-action="export"><i data-icon="Package"></i>打包发布</button>
+  </header>
+  <aside class="scenes">
+    <div class="side-title"><i data-icon="Clapperboard"></i>剧情列表<span id="count"></span><div class="stretch"></div>
+      <button class="square" data-action="overview" title="剧情路线图" aria-label="剧情路线图"><i data-icon="Workflow"></i></button>
+    </div>
+    <label class="search"><i data-icon="Search"></i><input id="search" type="search" placeholder="搜索剧情或台词" aria-label="搜索剧情或台词"></label>
+    <div id="scenes"></div>
+    <div class="add-story"><button class="btn" data-action="addScene"><i data-icon="Plus"></i>添加剧情</button></div>
+  </aside>
+  <section class="desk">
+    <div class="preview-toolbar">
+      <span id="sceneNo"></span>
+      <button data-action="renameScene" title="重命名剧情"><b id="sceneName"></b><i data-icon="Pencil"></i></button>
+      <div class="stretch"></div>
+      <button class="square" data-action="prev" aria-label="上一句" title="上一句"><i data-icon="ChevronLeft"></i></button>
+      <span id="counter"></span>
+      <button class="square" data-action="nextLine" aria-label="下一句" title="下一句"><i data-icon="ChevronRight"></i></button>
+      <span class="rule"></span>
+      <button class="square" data-action="listen" aria-label="预览声音" title="预览声音"><i data-icon="VolumeX"></i></button>
+      <button class="square" data-action="playHere" aria-label="从当前句试玩" title="从当前句试玩 Shift+F5"><i data-icon="Maximize"></i></button>
+    </div>
+    <div class="viewport"><div class="stage" id="preview"></div></div>
+    <div class="script-head">
+      <i data-icon="MessageSquareText"></i><b>对白脚本</b><small id="lineCount"></small>
+      <div class="stretch"></div>
+      <button class="subtle" data-action="text"><i data-icon="FileInput"></i>导入文本</button>
+      <button class="subtle blue" data-action="addLine"><i data-icon="Plus"></i>添加对白</button>
+    </div>
+    <div id="lines"></div>
+    <button id="flowSummary" data-action="flow"></button>
+  </section>
+  <aside class="inspector">
+    <nav class="tabs">
+      <button data-action="stage"><i data-icon="SlidersHorizontal"></i>舞台</button>
+      <button data-action="flow"><i data-icon="GitFork"></i>分支</button>
+      <button data-action="assets"><i data-icon="Layers3"></i>素材库</button>
+    </nav>
+    <div id="inspector"></div>
+  </aside>
+  <footer class="foot"><span id="stats"></span><span class="stretch"></span><span>Ctrl + Enter 添加对白</span><span>F5 试玩</span><span>晴帆 1.0</span></footer>
+</main>
+<datalist id="speakers"></datalist>
+<div id="menu" hidden></div>
+<dialog id="modal"></dialog>
+<div id="toast" hidden role="status"></div>
+<input id="file" type="file" hidden>

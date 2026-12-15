@@ -1,0 +1,20 @@
+{
+  "name": "seabreeze-galgame",
+  "productName": "晴帆 GalGame 编辑器",
+  "version": "1.0.0",
+  "private": true,
+  "description": "晴帆 · 独立的中文视觉小说编辑器和离线播放器",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "start": "npm run build && electron dist/app",
+    "test": "node --test tests/core.test.cjs",
+    "test:ui": "node tests/ui.cjs",
+    "dist": "npm run build && node tools/release.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.3.0",
+    "lucide": "0.564.0",
+    "playwright": "1.58.2",
+    "yazl": "3.3.1"
+  }
+}
