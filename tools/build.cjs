@@ -19,7 +19,10 @@ function icons(text) {
   }
   return '/* ' + read('node_modules/lucide/LICENSE') + ' */\nconst ICONS = ' + JSON.stringify(map) + ';\n'
 }
-const shared = safe(icons(view + edit + layout) + source('core') + ';\n' + view)
+// Keep the code license with the player when it leaves the editor as a single file.
+const notice = '/* Qingfan GalGame Studio — code only. Game content and third-party components have separate terms.\n' +
+  read('LICENSE').trimEnd() + '\n*/\n'
+const shared = safe(notice + icons(view + edit + layout) + source('core') + ';\n' + view)
 const head = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'; form-action 'none'">
@@ -43,9 +46,9 @@ save('app/index.html',editor)
 save('app/player.html',player)
 save('app/package.json',JSON.stringify({ name:'qingfan-studio', productName:'晴帆 GalGame 编辑器', version:require('../package.json').version, main:'main.cjs' }))
 for (const file of ['main.cjs','preload.cjs','pack.cjs','game.cjs']) {
-  if (fs.existsSync('desktop/' + file)) save('app/' + file, read('desktop/' + file))
+  if (fs.existsSync('desktop/' + file)) save('app/' + file, notice + read('desktop/' + file))
 }
-save('app/core.cjs',read('src/core.js'))
+save('app/core.cjs',notice + read('src/core.js'))
 for (const dep of ['yazl','buffer-crc32']) {
   fs.cpSync(path.resolve('node_modules',dep), path.resolve('dist/app/node_modules',dep), {recursive:true})
 }

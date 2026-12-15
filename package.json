@@ -2,6 +2,7 @@
   "name": "seabreeze-galgame",
   "productName": "晴帆 GalGame 编辑器",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "description": "晴帆 · 独立的中文视觉小说编辑器和离线播放器",
   "scripts": {

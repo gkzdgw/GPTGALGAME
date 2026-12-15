@@ -1,0 +1,57 @@
+name: "Bug 反馈 / Bug report"
+description: "报告编辑器、播放器、工程或打包问题。 Report a reproducible problem."
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索现有 Issues。这里是公开页面。请勿附上私人工程、未脱敏日志或密钥。
+        Search existing issues first. Remove private projects, personal data and credentials.
+        [安全问题 / Security reports](https://github.com/gkzdgw/GPTGALGAME/blob/main/SECURITY.md)
+  - type: input
+    id: version
+    attributes:
+      label: "版本或提交 / Version or commit"
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "使用环境 / Where did this happen?"
+      options:
+        - "Windows 编辑器 / Windows editor"
+        - "HTML 编辑器 / Browser editor"
+        - "Windows 游戏 / Windows player"
+        - "HTML 游戏 / Browser player"
+        - "从源码构建 / Source build"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "系统和浏览器版本 / OS and browser version"
+      description: "使用桌面版可只写系统版本。 For the desktop app, the OS version is enough."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "最短复现步骤 / Steps to reproduce"
+      description: "尽量使用内置示例，注明起点、变量和选项。 Include the starting scene, values and choices if relevant."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "预期结果 / Expected behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "实际结果 / Actual behavior"
+      description: "可附脱敏后的截图或错误片段。 Redacted screenshots or short error excerpts are welcome."
+    validations:
+      required: true
